@@ -1,0 +1,367 @@
+#tools{position:absolute;bottom:23px;right:24px;display:flex;align-items:center;gap:6px;z-index:3}
+#tools button,#folio .stamps button{background:#dcc196;color:#502317;border:3px double #70391f;font:bold 15px Georgia;padding:10px}
+#tools button:is(:hover,:focus-visible){background:#641e14;color:#ffebc6}
+#moon{display:none}
+body:not(.simple):has(#atlas:not([hidden])) #moon{display:flex;align-items:center;gap:5px;margin-left:auto;margin-right:16px;padding:7px 12px}
+#moon span{font:21px/1 Georgia}
+#moon[aria-pressed=true],#moon:hover{background:#182b41;color:#ffda92}
+@media(max-width:380px),(max-height:560px) and (max-width:920px){
+ body:not(.simple) header #moon,#mode{padding:9px 6px;font-size:13px}
+ #moon span{font-size:16px}
+}
+#atlas:is(.moving,[inert]) #tools,.moving #ghost{display:none}
+#atlas .pin small{display:none;position:absolute;top:calc(100% + 34px);left:50%;transform:translateX(-50%);width:265px;padding:6px 10px;white-space:normal;text-transform:none;letter-spacing:0;font:italic var(--size) Georgia;background:#e7d1ab;color:#4c2117;box-shadow:0 2px 9px #34140255}
+#atlas .pin:is(:hover,:focus-visible) small{display:block;animation:write .55s both}
+#atlas .pin:nth-child(n+5) small{top:auto;bottom:calc(100% + 15px)}
+#atlas .pin.visited::before{content:'✓ '}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#ghost .footfall{fill:#59361f;animation:pass 2.6s var(--delay) both}
+@keyframes pass{0%,100%{opacity:0}18%,55%{opacity:.38}}
+.dust{position:fixed;pointer-events:none;color:#fff3bc;text-shadow:0 0 4px #b07d20,0 0 9px #ebac30;z-index:90;font:15px Georgia;animation:drift .53s both}
+@keyframes drift{to{opacity:0;transform:translate(-6px,16px) scale(.2) rotate(90deg)}}
+#world:before{transition:filter .7s}
+.night #world:before{filter:grayscale(1) sepia(.85) hue-rotate(165deg) saturate(1.8) brightness(.52)}
+.night #lanes path{stroke:#edd8a1}
+.night #prints,.night #ghost path{fill:#ffe7ac}
+.night .pin:not(:hover):not([aria-current=true]){background:#283548!important;color:#ffe1ae!important}
+#lights{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s}
+.night #lights{opacity:1}
+#lights i,#lights b:before{position:absolute;background:#ffe9a6;box-shadow:0 0 9px 4px #ffb648,0 0 30px 9px #ffb74899;border-radius:65% 65% 0 0;width:6px;height:11px}
+#lights b{position:absolute;width:8px;height:28px;background:linear-gradient(90deg,#c9a16b,#fff3c6,#b58849);animation:float 2.9s infinite alternate ease-in-out}
+#lights b:before{content:'';left:1px;top:-13px;border-radius:80% 15% 55% 40%;transform:rotate(-13deg)}
+@keyframes float{to{transform:translate(7px,-22px)}}
+#folio,#ending{color:#522617;background:#e3c9a2;border:5px double #682d19;text-align:center;font:17px/1.5 Georgia}
+#folio{width:min(650px,94vw);padding:26px;max-height:85dvh}
+#folio::backdrop{background:#210d06aa}
+#folio h2,#farewell strong{font:clamp(22px,3vw,42px) Decor}
+#folio form{position:absolute;top:0;right:8px;font-size:32px}
+#folio details{text-align:left;border-top:1px solid #a6794e;padding:14px 0}
+#folio summary{cursor:pointer;font-weight:bold}
+#folio details button{text-decoration:underline}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#folio .stamps button{display:grid;place-items:center;gap:6px;padding:8px 3px;overflow-wrap:anywhere;font-size:14px}
+#folio .stamps button.collected{background:#f0d9af}
+.stamps svg,.stamps b,.stampNote svg{width:58px;height:54px;font:35px Georgia}
+.stamps button:hover{transform:rotate(-3deg)}
+.stamps .collected svg{filter:sepia(.65);transform:rotate(-10deg)}
+.stampNote{display:flex;justify-content:center;align-items:center;gap:12px;color:#7b321a;font:italic 17px Georgia;margin-top:12px}
+.stampNote svg{flex:none;animation:stamp .38s ease-out}
+@keyframes stamp{from{transform:scale(2) rotate(-20deg);opacity:0}}
+#page .skill-groups article>svg{width:64px;float:right}
+#page .skill-groups article{border:4px double #94643b;border-radius:4px}
+#page .skill-groups article:hover{box-shadow:0 0 16px #96571f66}
+#page[data-stop="5"] award-carousel{display:block;padding:12px}
+#event .spell>svg,.delivery{width:120px}
+#event .spell{line-height:0}
+.brew{position:relative}
+.brew b{position:absolute;top:0;left:50%;font:bold 15px Georgia;color:#57190e;text-shadow:0 0 4px #ffebbf;background:#ffdfa4;padding:2px 5px;animation:ingredient .72s calc(var(--n)*.37s) both}
+@keyframes ingredient{from{opacity:0;transform:translate(-50%,-38px)}25%{opacity:1}to{opacity:0;transform:translate(-50%,39px) scale(.55)}}
+.portrait,.turn,.flap,.wingBall,.wandTip,.build path{transform-box:fill-box;transform-origin:center}
+.portrait{animation:nod 1.2s ease-in-out infinite alternate}
+@keyframes nod{to{transform:rotate(-10deg) translateY(-2px)}}
+.turn{transform-origin:left;animation:turn 1.1s infinite}
+@keyframes turn{to{transform:scaleX(-1)}}
+.build path{animation:assemble .75s both}
+.build path:nth-child(2){animation-delay:.15s}
+.build path:nth-child(3){animation-delay:.3s}
+@keyframes assemble{from{transform:translateY(34px) rotate(12deg);opacity:0}}
+.wandTip{animation:swish .65s infinite alternate}
+@keyframes swish{to{transform:rotate(-35deg)}}
+.stars{stroke-dasharray:160;animation:trace 1.1s both}
+@keyframes trace{from{stroke-dashoffset:160}}
+.flap{animation:flap .27s infinite alternate}
+@keyframes flap{to{transform:scaleY(-.6)}}
+.wingBall,.delivery{animation:swoop 1.1s ease-out both}
+@keyframes swoop{from{transform:translate(-95px,-25px) scale(.35)}60%{transform:translate(26px,-12px)}}
+.courier{width:124px;position:fixed;top:35vh;left:0;pointer-events:none;z-index:50;animation:post 2s linear both}
+@keyframes post{from{transform:translate(-130px,10vh)}50%{transform:translate(50vw,-10vh)}to{transform:translate(105vw,0)}}
+#ending[open]{position:fixed;inset:0;display:flex;max-width:none;max-height:none;width:100%;height:100dvh;border:none;padding:0;overflow:hidden;background:none;perspective:180vw}
+#ending::backdrop{background:#240f0538}
+#ending .leaf{animation-direction:reverse;animation-delay:0s}
+#farewell{position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);width:54%;animation:ink .55s .8s both}
+#farewell p{font:italic clamp(17px,2vw,27px) Georgia;margin:10px 0}
+#farewell button{margin-top:14px}
+@media(max-width:920px){
+ #atlas #tools{bottom:74px;right:50%;transform:translateX(50%);white-space:nowrap}
+ #atlas #next{bottom:15px}
+ #tools button{padding:8px;font-size:14px}
+ #farewell{width:90%}
+ .stamps{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:920px) and (min-height:600px){
+ #atlas #tools{top:84px;bottom:auto}
+ #atlas #caption{top:138px;font-size:14px}
+}
+@media(max-height:599px){#atlas #tools{bottom:8px;right:14px;transform:none}#atlas #next{left:12px;transform:none;bottom:8px}}
+@media(prefers-reduced-motion:reduce){#ghost,.brew b{display:none}#world:before,#lights{transition:none}}
+#event{z-index:2}
+#page .courses span{display:inline-block;margin:0 7px 6px 0;padding:4px 9px;background:#d4b98e66;border-radius:3px}
+#page[data-stop="5"] .promotion{background:#eddbba}
+#page[data-stop="6"] .skill-groups{gap:14px;padding:12px;background:#ad865b;border:4px double #643819}
+#page[data-stop="6"] .skill-groups article{background:linear-gradient(90deg,#d7b885,#f6e6c0 9%,#f0dfb9 95%,#ddbc89)}
+#page[data-stop="6"] .skill-groups h3{color:#552112}
+#page[data-stop="6"] .skill-groups span{background:#dcc094}
+#page .stampNote span{line-height:1.35}
+#atlas.moving #lights{opacity:.38}
+#atlas:not(.night).moving #lights{opacity:0}
+#page[data-stop="4"] .paper{border:3px double #92683e}
+#atlas:not(.moving) #next[hidden]{display:none}
+@media(max-width:920px){
+ #atlas:not(.moving) #caption{display:none}
+ #atlas:not(.moving) #viewport{top:126px}
+ #atlas #tools{top:77px;bottom:auto;right:50%;transform:translateX(50%)}
+ #atlas #next{left:50%;transform:translateX(-50%);bottom:10px}
+ #atlas .pin:is(:hover,:focus-visible) small{display:none}
+ #atlas{background:var(--binding)}
+ #atlas.night{background:#243847}
+ #atlas.moving #caption{top:82px;bottom:auto}
+}
+@media(max-width:920px) and (max-height:560px){
+ #atlas:not(.moving) #viewport{top:0}
+ #atlas #tools{top:24px;right:54%}
+ #atlas:not(.moving) #next{left:50%;transform:translateX(-50%)}
+}
+@media(max-width:920px) and (min-height:561px){
+ #atlas.moving #viewport{top:126px}
+ #atlas #viewport{border-top:3px double #603d24}
+}
+.feathers{transform-origin:98px 79px}
+.delivery .feathers,.courier .feathers{animation:owlStroke .78s ease-in-out infinite}
+@keyframes owlStroke{
+ 0%,100%{transform:rotate(13deg)}
+ 36%{transform:rotate(-48deg) scale(1,.86)}
+ 62%{transform:rotate(-25deg) scale(.78,.64)}
+ 84%{transform:rotate(4deg) scale(.9,.87)}
+}
+.delivery .postOwl,.courier .postOwl{animation:lift .78s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(3px)}45%{transform:translateY(-5px)}}
+.goldenOrb .feathers{animation:wingbeat .18s ease-in-out infinite alternate}
+@keyframes wingbeat{from{transform:rotate(12deg)}to{transform:rotate(-37deg) scaleY(.72)}}
+#event .spell>.goldenOrb,#event .delivery{width:164px}
+.delivery svg,.courier svg{width:100%;overflow:visible}
+.courier{width:162px}
+.glint{animation:shimmer .74s infinite alternate}
+@keyframes shimmer{from{opacity:.12}to{opacity:1}}
+#daylight{position:absolute;inset:0;pointer-events:none;transition:opacity .6s;background:radial-gradient(ellipse 280px 135px at 50% 45%,#f8c36130,transparent)}
+.night #daylight,.moving #daylight{opacity:0}
+#daylight i{position:absolute;font:16px Georgia;color:#fff7c2;text-shadow:0 0 6px #ba6b15;animation:pollen 6s infinite both}
+@keyframes pollen{0%,100%{opacity:0}37%{opacity:.8;transform:translate(12px,-12px) scale(.88)}75%{opacity:.25;transform:translate(29px,-43px) scale(.55)}95%{opacity:0;transform:translate(36px,-47px)}}
+@media(prefers-reduced-motion:reduce){#daylight i{opacity:.35}}
+
+/* Low-contrast weather stays underneath roads, stamps and labels. */
+#weather{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.shade{animation:cloudDrift 46s ease-in-out infinite alternate}
+@keyframes cloudDrift{from{transform:translate(-285px,80px)}to{transform:translate(410px,-85px)}}
+.wisp{opacity:0;filter:blur(3px);animation:chimney 9s ease-out infinite}
+@keyframes chimney{
+ 0%{transform:scale(.45)}
+ 28%{opacity:.32}
+ 70%{opacity:.14}
+ 100%{transform:translate(53px,-42px) scale(1.45);opacity:0}
+}
+.pennant{opacity:.86;animation:ripple 2.9s ease-in-out infinite alternate}
+@keyframes ripple{from{transform:skewY(-6deg) scaleX(.93)}to{transform:skewY(6deg)}}
+.broom{opacity:0;animation:broomPass 30s 1.5s linear infinite;filter:drop-shadow(0 1px 1px #fce4a780)}
+@keyframes broomPass{
+ 0%{transform:translate(calc(var(--flight)*.12),calc(var(--altitude)*.115)) rotate(-5deg) scale(var(--sizeX),var(--sizeY))}
+ 5%,24%{opacity:.66}
+ 14%{transform:translate(calc(var(--flight)*.255),calc(var(--altitude)*.072)) rotate(5deg) scale(var(--sizeX),var(--sizeY))}
+ 30%,100%{transform:translate(calc(var(--flight)*.40),calc(var(--altitude)*.098)) rotate(12deg) scale(var(--sizeX),var(--sizeY));opacity:0}
+}
+#atlas:is(.night,.moving,[inert]) #weather * ,
+body:has(dialog[open]) #weather *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#weather .shade{display:none}}
+
+/* Map dialogs are siblings of the atlas, including in the browser's top layer. */
+body:has(#atlas.night) :is(#entry,#folio,#ending){
+ color-scheme:dark;
+ --midnight:#0e1b2c;
+ --slate:#223951;
+ --silver:#849eb4;
+ --gold:#ffda92;
+ --moonlight:#e4eff8;
+ color:var(--moonlight);
+ border-color:var(--silver);
+}
+body:has(#atlas.night) :is(#entry,#folio){
+ background:radial-gradient(ellipse at top,#253e57,var(--midnight) 95%);
+ box-shadow:0 18px 60px #030b19aa;
+}
+body:has(#atlas.night) :is(#entry,#folio)::backdrop{background:#030a17a8;backdrop-filter:blur(3px)}
+body:has(#atlas.night) :is(#entry,#folio,#ending) :is(h1,h2,h3,h4,.stampNote,.bar,.date,.timeline b,summary,small,#farewell strong){
+ color:var(--gold);
+}
+body:has(#atlas.night) #entry .bar{background:var(--midnight);border-bottom:1px solid var(--silver)}
+body:has(#atlas.night) #page :is(.grid article,.paper,.promotion,.timeline,.reach,award-carousel,award-carousel dialog){
+ background:var(--slate);border-color:#657f98;color:var(--moonlight);--active-dot:var(--gold);
+}
+body:has(#atlas.night) #page :is(.skill-groups,.skill-groups span,.courses span){
+ background:var(--midnight);color:var(--moonlight);border-color:#516d86;
+}
+body:has(#atlas.night) #page .courses span{padding:4px 8px}
+body:has(#atlas.night) #page a{color:#b8e5ff}
+body:has(#atlas.night) #folio :is(details,.stamps button){border-color:var(--silver)}
+body:has(#atlas.night) :is(#entry,#folio) .stamps button{
+ color:var(--moonlight);background:var(--midnight);border-color:#718ca4;
+}
+body:has(#atlas.night) #folio .stamps button.collected{background:var(--slate);color:var(--gold)}
+body:has(#atlas.night) :is(#entry,#folio,#ending) :is(.seal,.stamps button:hover,#page .pdf-link){
+ background:var(--gold);color:var(--midnight);border-color:var(--gold);outline-color:#5d4929;
+}
+body:has(#atlas.night) #ending .leaf{filter:grayscale(1) sepia(.85) hue-rotate(165deg) saturate(1.8) brightness(.44)}
+body:has(#atlas.night) #farewell{color:var(--moonlight);text-shadow:0 2px 6px #030a17}
+/* Preserve the gap between the heel and sole in moonlight. */
+.night #prints{filter:drop-shadow(0 1px 1px #091422)}
+.night #lanes .chosen{opacity:.55;filter:none}
+
+/* Each journal opens from the point where the traveller stopped. */
+#entry[open]{animation:fromMap .4s cubic-bezier(.18,.76,.24,1) both}
+#entry[open]::backdrop{animation:veil .4s both}
+@keyframes fromMap{
+ from{opacity:0;transform:translate(var(--from-x),var(--from-y)) scale(.36)}
+ 65%{opacity:1}
+ to{transform:none}
+}
+@keyframes veil{from{opacity:0}}
+#event .spell:has(.observatory,.grimoire,.owlPost){animation:ink .2s both}
+.observatory,.grimoire{position:relative;width:137px}
+.observatory svg,.grimoire svg{width:100%;overflow:visible}
+.observatory .scope{transform-origin:70px 65px;animation:aim .7s cubic-bezier(.16,.75,.23,1) both}
+@keyframes aim{from{transform:rotate(3deg)}75%{transform:rotate(-26deg)}to{transform:rotate(-23deg)}}
+.observatory .stars{stroke:#875019;stroke-width:1.5;stroke-dasharray:115;animation:chart .75s .35s linear both}
+@keyframes chart{from{stroke-dashoffset:115}to{stroke-dashoffset:0}}
+.observatory .starPoint{transform-box:fill-box;transform-origin:center;animation:lightStar .34s calc(.28s + var(--order)*.17s) both}
+@keyframes lightStar{from{transform:scale(0)}60%{transform:scale(1.65);filter:drop-shadow(0 0 4px #fff3a3)}to{transform:scale(1)}}
+#page[data-stop="4"] .paper{animation:unroll .57s .16s both;transform-origin:top}
+@keyframes unroll{from{clip-path:inset(0 0 100%);transform:perspective(700px) rotateX(-24deg)}to{clip-path:inset(0);transform:none}}
+.grimoire .turn{animation:leafTurn .86s .16s both}
+@keyframes leafTurn{
+ 0%{transform:perspective(250px) rotateY(0)}
+ 52%{transform:perspective(250px) rotateY(-95deg) skewY(-9deg)}
+ 100%{transform:perspective(250px) rotateY(-180deg)}
+}
+.grimoire span{position:absolute;top:40%;left:19%;font:28px/1 Georgia;color:#8b4619;animation:lightStar .44s .83s both}
+#page[data-stop="6"] .skill-groups article{
+ transform-origin:left center;animation:openCard .46s calc(.1s + .07s*var(--order)) both
+}
+#page[data-stop="6"] .skill-groups article:nth-child(even){transform-origin:right center;--angle:-38deg}
+@keyframes openCard{from{transform:perspective(700px) rotateY(var(--angle,38deg)) translateY(12px);opacity:0}}
+.owlPost{position:relative;width:164px;height:112px}
+.owlPost .delivery{animation:flyIn 1.32s both}
+@keyframes flyIn{
+ 0%{transform:translate(-100px,-28px) scale(.38);opacity:0}
+ 34%,44%{transform:none;opacity:1}
+ 100%{transform:translate(108px,-92px) scale(.52);opacity:0}
+}
+.letter{position:absolute;top:70%;left:50%;width:80px;height:52px;margin-left:-40px;background:#bd8650;border:1.5px solid #5a301c;border-radius:3px;perspective:260px;animation:deliver 1.12s both}
+@keyframes deliver{
+ 0%{transform:translate(-100px,-57px) scale(.21);opacity:0}
+ 40%,52%{transform:translateY(-10px) scale(.56);opacity:1}
+ 73%{transform:translateY(1px) scale(.84) rotate(-4deg)}
+ 100%{transform:translateY(-15px) scale(1.15)}
+}
+.pocket,.flapTop{position:absolute;inset:0}
+.pocket{background:linear-gradient(33deg,#ffe2ac 49%,#ba8747 50%,transparent 51%),#e6bd81;clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
+.flapTop{background:#f8d99e;clip-path:polygon(0 0,100% 0,50% 68%);transform-origin:top;animation:unseal .38s .88s both}
+@keyframes unseal{to{transform:rotateX(178deg)}}
+.wax{position:absolute;left:39%;top:42%;width:17px;height:17px;background:#881d16;border:2px double #b64c2e;border-radius:50%;font:11px/13px Georgia;color:#ffda88;animation:breakSeal .24s .78s both}
+@keyframes breakSeal{to{transform:translateY(11px) rotate(28deg);opacity:0}}
+.stationery{position:absolute;left:7%;width:86%;height:90%;top:5%;background:#fff0ce;border:2px double #9c7145;color:#6a2918;font:16px/1.7 Decor;animation:extract .46s 1.21s both}
+@keyframes extract{to{transform:translateY(-73%) rotate(-4deg)}}
+#page[data-stop="7"] .reach{animation:extractPanel .52s .12s both}
+@keyframes extractPanel{from{clip-path:inset(85% 0 0);transform:translateY(22px);opacity:0}to{clip-path:inset(0);transform:none}}
+#page[data-stop="7"] .profiles a{animation:ink .38s .42s both}
+#page[data-stop="7"] .profiles a:nth-child(2){animation-delay:.5s}
+#page[data-stop="7"] .profiles a:nth-child(3){animation-delay:.58s}
+.night .letter,.night .pocket{background:#334968;border-color:#abc2da}
+.night .flapTop{background:#607b98}
+.night .stationery{background:#182c48;color:#ffda92;border-color:#b5c5df}
+#entry .stampNote svg *,#folio .stamps svg *,#page .skill-groups article>svg *{animation:none}
+/* Once the flap swings behind the envelope, the note slides over it. */
+.letter .stationery{z-index:1}
+.letter .pocket{z-index:2}
+.letter .wax{z-index:4}
+.letter .flapTop{animation:unseal .38s .88s both,foldBehind .01s 1.1s step-end both}
+@keyframes foldBehind{from{z-index:3}to{z-index:0}}
+body:has(#atlas.night) #entry .profiles a{background:#162a42;border-color:#7991ab}
+
+@font-face{font-family:"EB Garamond";src:url(EBGaramond.ttf) format("truetype");font-weight:400 800;font-display:swap}
+#atlas,#entry,#folio{--map-font:"EB Garamond",Georgia,serif}
+#atlas .pin{font:700 calc(var(--size)*1.12)/1.1 var(--map-font);padding:8px 13px}
+#atlas .pin span{font:500 .8em/1 var(--map-font)}
+#atlas #caption,#location,#atlas .seal,#continue{font:600 19px/1.15 var(--map-font)}
+#page :is(h1,h2),#folio h2{font:600 clamp(32px,3.6vw,48px)/1.08 var(--map-font);letter-spacing:-.025em}
+#page h3:not(.reach h3){font:600 clamp(21px,2vw,27px)/1.15 var(--map-font);letter-spacing:-.01em}
+#page .courses h4{font:600 20px var(--map-font);color:var(--heading)}
+#atlas .pin .placeFlag{
+ position:absolute;left:50%;bottom:calc(100% - 2px);transform:translateX(-50%);
+ font:600 .81em/1.1 var(--map-font);letter-spacing:.025em;color:#ffebbf;background:#702318;
+ padding:4px 1.3em 5px;clip-path:polygon(0 0,100% 0,calc(100% - .5em) 50%,100% 100%,0 100%,.5em 50%);
+}
+#atlas.night .pin .placeFlag{color:#182b41;background:#ffda92}
+#atlas .pin:nth-child(n+5) small{bottom:calc(100% + 2.1em)}
+@media(max-width:720px){
+ #atlas #caption,#location{font-size:17px}
+ #atlas .seal{font-size:16px}
+ #atlas .pin span{font-size:.74em}
+}
+#event .spell:has(.libraryBook,.workshopBuild){animation:ink .18s both}
+.libraryBook{position:relative;width:140px;height:90px;perspective:440px}
+.volume{position:absolute;inset:0;transform-style:preserve-3d;animation:openVolume .68s ease-out both}
+@keyframes openVolume{
+ from{transform:translateX(-25%) rotateX(44deg) rotateZ(-10deg) scale(.78)}
+ to{transform:rotateX(13deg)}
+}
+.volume>div{
+ position:absolute;left:50%;width:50%;height:100%;box-sizing:border-box;
+ transform-origin:left center;border:2px solid #613119;border-radius:1px 8px 5px 1px;
+ background:linear-gradient(90deg,#bc9057,#fff0c6 18%,#f8dfab);
+ box-shadow:inset 0 -4px #d6af71,0 4px 0 #712917,0 7px 6px #42190655
+}
+.volume .binding,.folioLeaf{animation:openLeaf .61s cubic-bezier(.34,.06,.28,1) both}
+.binding{transform-style:preserve-3d}
+.binding span{
+ position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;
+ background:#752516;color:#f9da90;font:32px Georgia;border:4px double #dfb267
+}
+.volume .folioLeaf{animation-delay:.13s}
+.volume .folioLeaf:last-child{animation-delay:.25s}
+.folioLeaf:after{content:"";position:absolute;inset:19% 15%;background:repeating-linear-gradient(#97683e 0 1px,transparent 1px 9px)}
+@keyframes openLeaf{from{transform:rotateY(0)}to{transform:rotateY(-179deg)}}
+.libraryBook .quill{position:absolute;width:48%;left:80%;top:-10%;transform-origin:3% 98%;animation:scribe 1.4s both}
+@keyframes scribe{
+ 0%,48%{opacity:0;transform:translate(-66%,-78%) rotate(-14deg)}
+ 57%{opacity:1;transform:translate(-64%,-50%)}
+ 68%{transform:translate(-5%,-54%) rotate(-10deg)}
+ 73%{transform:translate(-64%,-36%)}
+ 82%{transform:translate(-3%,-39%) rotate(-9deg)}
+ 86%{transform:translate(-64%,-22%)}
+ 95%{transform:translate(-12%,-26%)}
+ to{transform:translate(0,-42%) rotate(8deg)}
+}
+.libraryBook .leafRight svg{width:100%;fill:none;stroke:#613119;stroke-width:2;stroke-linecap:round}
+.leafRight path,.workshopBuild :is(.codeMark,.draft){stroke-dasharray:1;animation:drawInk .54s .8s linear both}
+@keyframes drawInk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.workshopBuild{width:136px;filter:drop-shadow(0 5px 4px #44210855)}
+.workshopBuild svg{width:100%;overflow:visible}
+.workshopBuild .draft{animation:drawInk .42s both,fadeDraft .32s .51s forwards}
+@keyframes fadeDraft{to{opacity:0}}
+.workshopBuild .panelLeft{--offset:-24px,12px;animation:fitPanel .4s .19s both}
+.workshopBuild .panelRight{--offset:24px,12px;animation:fitPanel .4s .29s both}
+.workshopBuild .panelTop{--offset:0,-28px;animation:fitPanel .4s .41s both}
+@keyframes fitPanel{from{opacity:0;transform:translate(var(--offset))}75%{transform:translateY(2px)}to{transform:none}}
+.workshopBuild .codeMark{animation:drawInk .38s .71s both}
+.workshopBuild .spark{transform-box:fill-box;transform-origin:center;animation:finishBuild .42s .81s both}
+@keyframes finishBuild{from{transform:scale(0) rotate(-60deg)}65%{transform:scale(1.15)}to{transform:scale(.74)}}
+@media(prefers-reduced-motion:no-preference){
+ #page[data-stop="1"] .timeline article.revealed{transform-origin:left;animation:unfoldRecord .57s .21s ease-out backwards}
+ #page[data-stop="1"] .timeline article:nth-child(2){animation-delay:.37s}
+ @keyframes unfoldRecord{from{opacity:0;transform:perspective(950px) rotateY(-20deg) translateX(12px)}}
+ #page .projects article{animation:placeProject .46s .2s ease-out backwards}
+ #page .projects article:nth-child(even){animation-delay:.32s}
+ #page .projects article:nth-child(n+3){animation-delay:.44s}
+ @keyframes placeProject{from{opacity:0;transform:translateY(18px) scale(.97)}}
+}
+@media(max-width:660px) and (max-height:560px){
+ #atlas #tools{top:77px;right:50%}
+}
